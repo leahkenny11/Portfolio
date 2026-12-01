@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  html, body { margin: 0; padding: 0; background: #E6E4E0; }
+  * { box-sizing: border-box; }
+  a { color: #25190E; text-decoration: none; }
+  a:hover { color: #9AA3B6; }
+  ::selection { background: #25190E; color: #E6E4E0; }
+
+  @keyframes roles-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (max-width: 700px) {
+    [data-roles-wrap] { overflow: hidden; }
+    [data-roles] { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 32px !important; width: max-content; padding-right: 32px; white-space: nowrap; animation: roles-marquee 28s linear infinite; }
+    [data-roles-dup] { display: contents !important; }
+  }
+  @media (max-width: 700px) and (prefers-reduced-motion: reduce) { [data-roles] { animation: none; } }
+</style>
+</helmet>
+
+<div style="background: #E6E4E0; color: #25190E; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; text-wrap: pretty;">
+
+  <header style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px clamp(20px, 2.5vw, 40px); font-size: 13px; text-transform: uppercase;">
+    <a href="Projects.dc.html">← Projects</a>
+    <a href="Leah Kenny Portfolio v2.dc.html">Leah Kenny</a>
+  </header>
+
+  <section style="padding: clamp(64px, 12vh, 140px) clamp(20px, 2.5vw, 40px) clamp(40px, 6vh, 64px);">
+    <h1 style="margin: 0; font-weight: 700; font-size: clamp(40px, 6.6vw, 110px); line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase;">Campaign Expression</h1>
+    <p style="margin: 20px 0 0; max-width: 820px; font-size: 13px; line-height: 1.45;">From campaign photography to final creative execution, assets are translated into print and digital touchpoints across the Village. Each deliverable is thoughtfully adapted to its channel, creating a cohesive visual identity that supports seasonal campaigns, retail initiatives, and the overall brand experience.</p>
+    <p style="margin: 16px 0 0; max-width: 820px; font-size: 13px; line-height: 1.45;"><strong>Leah’s Role:</strong> Leah leads the design team from brief to execution, providing creative direction and feedback while managing budgets, timelines, and approvals. She serves as the link between agencies, printers, and retail partners to bring assets to market, stepping in as a hands-on designer when needed.</p>
+  </section>
+  <div style="background: #25190E; padding: clamp(28px, 4vh, 40px) clamp(20px, 2.5vw, 40px) 0;" data-roles-wrap="">
+    <div data-roles="" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA3B6;">
+      <span>Creative direction</span><span>Design briefing</span><span>Vendor &amp; partner management</span><span>Graphic design (Figma, Adobe Creative Suite, Canva, CapCut)</span><span data-roles-dup="" aria-hidden="true" style="display: none;"><span>Creative direction</span><span>Design briefing</span><span>Vendor &amp; partner management</span><span>Graphic design (Figma, Adobe Creative Suite, Canva, CapCut)</span></span>
+    </div>
+  </div>
+
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+    <section style="background: {{ g.bg }}; color: {{ g.fg }}; padding: clamp(80px, 13vh, 150px) clamp(20px, 2.5vw, 40px);">
+      <h2 style="margin: 0 0 clamp(16px, 2vw, 28px); font-weight: 400; font-style: italic; color: #9AA3B6; font-size: clamp(24px, 3.2vw, 52px); line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase;">{{ g.title }}</h2>
+      <sc-if value="{{ g.carousel }}" hint-placeholder-val="{{ false }}">
+        <figure style="margin: 0 0 clamp(12px, 1.6vw, 20px); display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(4px, 0.6vw, 8px); max-width: 420px;">
+        <div style="aspect-ratio: 435 / 542; background-image: url('uploads/Screenshot 2026-11-02 at 11.21.17 PM.png'); background-size: 400% 100%; background-position: 66.667% 0;"></div>
+        <div style="aspect-ratio: 435 / 542; background-image: url('uploads/Screenshot 2026-11-02 at 11.21.17 PM.png'); background-size: 400% 100%; background-position: 100% 0;"></div>
+      </div>
+    </figure>
+      </sc-if>
+      <sc-if value="{{ g.even }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; gap: clamp(8px, 1vw, 12px); max-width: 1200px;">
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="6">
+            <div style="flex-grow: {{ it.grow }}; flex-shrink: 1; flex-basis: {{ it.basis }}; max-width: {{ it.maxW }}; aspect-ratio: {{ it.ar }}; min-width: 0; align-self: flex-start;">
+              <sc-if value="{{ it.isImg }}" hint-placeholder-val="{{ true }}">
+                <img src="{{ it.src }}" alt="{{ it.label }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;">
+              </sc-if>
+              <sc-if value="{{ it.isVideo }}" hint-placeholder-val="{{ false }}">
+                <video ref="{{ it.videoRef }}" src="{{ it.src }}" autoplay="" muted="" loop="" playsinline="" aria-label="{{ it.label }}" style="display: block; width: 100%; height: 100%; object-fit: cover;"></video>
+              </sc-if>
+            </div>
+          </sc-for>
+          <div style="flex-grow: 3; flex-basis: 0;"></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ g.grid }}" hint-placeholder-val="{{ true }}">
+        <div style="columns: 4 200px; column-gap: clamp(12px, 1.6vw, 20px);">
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="6">
+            <div style="margin: 0 0 clamp(12px, 1.6vw, 20px); break-inside: avoid;">
+              <sc-if value="{{ it.isImg }}" hint-placeholder-val="{{ true }}">
+                <img src="{{ it.src }}" alt="{{ it.label }}" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto;">
+              </sc-if>
+              <sc-if value="{{ it.isVideo }}" hint-placeholder-val="{{ false }}">
+                <video ref="{{ it.videoRef }}" src="{{ it.src }}" autoplay="" muted="" loop="" playsinline="" aria-label="{{ it.label }}" style="display: block; width: 100%; height: auto;"></video>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+      <sc-if value="{{ g.feature }}" hint-placeholder-val="{{ false }}">
+        <img src="{{ g.feature }}" alt="Billboard, Your New Outlet for Summer" loading="lazy" decoding="async" style="display: block; width: min(100%, 1200px); height: auto; margin: clamp(12px, 1.6vw, 20px) 0 0;">
+      </sc-if>
+    </section>
+  </sc-for>
+  <section style="background: #E6E4E0; color: #25190E; padding: clamp(64px, 10vh, 112px) clamp(20px, 2.5vw, 40px) clamp(32px, 5vh, 48px); display: flex; flex-direction: column; gap: clamp(24px, 4vh, 40px);">
+    <a href="mailto:leahkenny11@gmail.com?subject=Let%27s%20work%20together" target="_top" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3em; font-weight: 400; font-size: clamp(32px, 5vw, 80px); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; color: #25190E;" style-hover="color: #9AA3B6;">Work with Leah<span style="font-style: italic;">→</span></a>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding-top: 20px; border-top: 1px solid #C4C0B8; font-size: 13px;">
+      <a href="mailto:leahkenny11@gmail.com?subject=Let%27s%20work%20together" target="_top">leahkenny11@gmail.com</a>
+      <a href="https://instagram.com/leahkenny11" target="_blank" rel="noopener">@leahkenny11</a>
+      <span style="text-transform: uppercase; letter-spacing: 0.04em;">Based in New York City</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const B = { bg: "#25190E", fg: "#E6E4E0" }, C = { bg: "#E6E4E0", fg: "#25190E" };
+    const G = [
+      ["BRAND IDENTITY", B, [
+        ["uploads/Screenshot 2026-11-02 at 11.45.42 PM.png","Gift card",0.812],
+        ["assets/ds-billboard-situ.png","Billboard",1.172],
+        ["uploads/Screenshot 2026-11-03 at 12.44.58 AM.png","Your heels are in Manhattan",0.751],
+        ["uploads/Belmont Park Village_FireIsland_InstallShots21.JPEG","Fire Island ferry",1.778],
+        ["assets/ds-guest-services.png","Guest services brochure",0.75],
+        ["uploads/pasted-1793681024287-0.png","Magazine spread, New York’s Best Kept Shopping Secret",1.5],
+        ["uploads/Copy of 260605004-0_NYC_HJ_BelmontPark_7-26-2.jpg","Hampton Jitney wrap",1.5],
+        ["uploads/ARRIVALS TYPE.MP4","Video, New Arrivals",0.787],
+        ["uploads/Instagram post - 13.PNG","Instagram post, The New Luxury Outlet Experience",0.8],
+        ["assets/ds-whats-happening.png","What’s Happening signage",0.75],
+        ["assets/ds-wayfinding.png","Wayfinding map",0.75],
+        ["uploads/WhatsApp Image 2026-09-18 at 15.31.30.jpeg","Shuttle van wrap",1.333],
+        ["uploads/pasted-1790561915138-0.png","Magazine, fall",0.667],
+        ["uploads/pasted-1790551488903-0.png","Magazine",0.741],
+        ["uploads/Screenshot 2026-11-02 at 11.23.38 PM.png","LGA airport, Check your bags",0.837],
+        ["uploads/Screenshot 2026-11-11 at 9.52.51 PM.png","LGA airport, Your layover looks better from here",0.843],
+        ["uploads/Screenshot 2026-11-11 at 9.43.06 PM.png","Card, With Our Compliments, Hundredfold Brasserie",0.714],
+        ["uploads/Screenshot 2026-11-11 at 9.40.20 PM.png","Invitation, Belmont Dinner",0.771],
+        ["uploads/Screenshot 2026-11-11 at 9.37.38 PM.png","Brochure, Upcoming Events and Opening Fall 2026",1.292],
+        ["uploads/Screenshot 2026-11-03 at 12.43.21 AM.png","Billboard, Your New Outlet for Summer",2.813,true]
+      ]],
+      ["PRODUCT-LEAD", C, [
+        ["assets/ds-valentines.png","Instagram story, Valentine’s Day",0.576],
+        ["uploads/Product/Instagram story - 113 copy.png","Instagram story",0.563],
+        ["uploads/Screenshot 2026-11-02 at 11.30.31 PM.png","Instagram post, The Leather Edit",0.799],
+        ["uploads/Screenshot 2026-11-11 at 9.54.20 PM.png","Mother's Day gift guide, to the little luxury",0.802],
+        ["assets/sp-18.jpg","Mother's Day gift guide",1.546],
+        ["assets/sp-19.jpg","Mother's Day gift guide",1.546],
+        ["uploads/YOUR_STYLE_BLUEPRINT-3 copy.png","Social, Your Style Blueprint",0.563],
+        ["uploads/Screenshot 2026-11-02 at 11.27.07 PM.png","Email, Spring Style, Piece by Piece",0.59],
+        ["uploads/Screenshot 2026-11-02 at 11.28.51 PM.png","Email, Colder Days, Can’t-Miss Picks",0.296],
+        ["uploads/FATHERS_DAY_GG__1080X1920_06.08-05.PNG","Father’s Day gift guide, The Tailored Dad",0.563],
+        ["assets/sp-16.jpg","Mother's Day gift guide",1.546],
+        ["uploads/Screenshot 2026-11-02 at 11.29.13 PM.png","Email, Fall’s Best Foot Forward",0.638],
+        ["uploads/Screenshot 2026-11-03 at 12.24.05 AM.png","Father’s Day, The Well-Traveled Dad",0.566],
+        ["uploads/YSB Email Header copy.png","Email header",1.714],
+        ["uploads/Screenshot 2026-11-11 at 9.57.22 PM.png","Email, It’s the Little Things",1.5],
+        ["uploads/Screenshot 2026-11-11 at 9.51.14 PM.png","Longchamp, Thom Browne, John Varvatos",1.526],
+        ["assets/sp-14.jpg","Mother's Day gift guide",1.546],
+        ["uploads/Screenshot 2026-11-02 at 11.31.54 PM.png","Instagram post, Your Style Blueprint",0.795]
+      ]],
+      ["Events, Openings & Pop-ups", B, [,
+        ["uploads/Culture edit social 5.PNG","Instagram post, Juneteenth Art Salon",0.8],
+        ["assets/ds-wellness-flyer.png","Welcome to Wellness flyer",0.75],
+        ["assets/ds-rr-playhouse.png","Instagram post, The Rock and Roll Playhouse",1],
+        ["uploads/Screenshot 2026-11-30 at 9.49.07 PM.png","Banner, Z100 Jingle Ball ticket giveaway",2.524,true],
+        ["uploads/Screenshot 2026-11-11 at 9.55.25 PM.png","Invitation, Longchamp The Ready-to-Wear Edit",0.802],
+        ["uploads/Rains heat press.PNG","Instagram story, Rains Heat Press",0.563],
+        ["uploads/Instagram story - 49.PNG","Instagram story, Balmain Archive Sale",0.563],
+        ["assets/ds-pumpkin-workshop.png","Wild Flour Studio pumpkin decorating workshop signage",1.504],
+        ["assets/ds-spooky-door.png","Slightly Spooky Maze door graphics",1.406],
+        ["uploads/Screenshot 2026-11-02 at 11.22.47 PM.png","Zadig&Voltaire opening, Humberto Cruz customization event",2.497,true],
+        ["uploads/Screenshot 2026-11-02 at 11.31.14 PM.png","Instagram story, rag & bone now open",0.559],
+        ["uploads/Screenshot 2026-11-02 at 11.24.42 PM.png","UBS Arena, Dotcakes pop-up",0.57],
+        ["uploads/f684e3_Screenshot2025_12_22_174554.jpg","UBS Arena jumbotron, Coach",1.239],
+        ["uploads/Instagram story - 50.PNG","Instagram story, Solaris National Sunglasses Day",0.563]
+      ]],
+      ["Holiday and Sale", C, [
+        ["uploads/Screenshot 2026-11-11 at 10.01.04 PM.png","Holiday Gift Guide 2026 cover, curated by Glenda Bailey",0.667],
+        ["uploads/Screenshot 2026-11-30 at 9.51.10 PM.png","Holiday gift guide spread, 01. Gifts for Her",1.337],
+        ["uploads/Screenshot 2026-11-02 at 11.36.00 PM.png","Holiday gift guide, Gifts for Her",0.635],
+        ["uploads/Screenshot 2026-11-02 at 11.28.28 PM.png","Email, The Holiday Edit curated by Zanna Roberts Rassi",0.426],
+        ["uploads/pasted-1793680889695-0.png","Magazine, Holidays at Belmont Park Village",0.914],
+        ["uploads/Screenshot 2026-11-11 at 9.50.18 PM.png","Flyer, Pentatonix x BonBon holiday sweets",0.801],
+        ["uploads/Holiday GG Carousel 2.PNG","Holiday gift guide",0.8],
+        ["uploads/Holiday GG Carousel 4.PNG","Holiday gift guide",0.8],
+        ["uploads/Holiday GG Carousel 1.PNG","Holiday gift guide",0.8],
+        ["uploads/Screenshot 2026-11-02 at 11.36.16 PM.png","Holiday gift guide, Gifts for Him",0.654],
+        ["uploads/Screenshot 2026-11-02 at 11.24.03 PM.png","LGA airport, holiday",1.799],
+        ["uploads/Screenshot 2026-11-11 at 9.49.09 PM.png","Banner, 2 stops from Penn Station, holiday",3.043,true],
+        ["uploads/Screenshot 2026-11-02 at 11.34.58 PM.png","Instagram story, Black Friday",0.559],
+        ["uploads/Screenshot 2026-11-11 at 9.50.50 PM.png","Instagram post, Black Friday, additional 50% off",0.82],
+        ["uploads/Screenshot 2026-11-11 at 9.52.11 PM.png","Instagram post, Run don’t walk, Black Friday weekend",0.802],
+        ["assets/ds-black-friday.png","Instagram post, The Unmissable Black Friday Sale",0.872],
+        ["uploads/Screenshot 2026-11-02 at 11.33.11 PM.png","Instagram story, Labor Day offers, Levi’s",0.564],
+        ["uploads/Sale story intro.PNG","Instagram story, Extraordinary Sale",0.563],
+        ["uploads/Screenshot 2026-11-11 at 9.54.58 PM.png","Instagram post, 24 Days of The Extraordinary Sale, Coach",0.799],
+        ["uploads/Screenshot 2026-11-02 at 11.26.11 PM.png","Email, Extraordinary Sale last chance",0.743],
+        ["uploads/Instagram story - 52.PNG","Instagram story, Extraordinary Sale, Paige",0.563],
+        ["uploads/village-price-20-off.mp4","Animated post, Take an additional 20% off the Village Price",0.8],
+        ["assets/ds-village-price-3.png","Instagram carousel, Village Price",0.803],
+        ["assets/ds-village-price-4.png","Instagram carousel, Village Price",0.803],
+        ["uploads/Screenshot 2026-11-11 at 9.39.28 PM.png","Instagram story, Lunar New Year, Shop for a chance to win",0.56],
+        ["uploads/IG Reel Overlay LNY.PNG","Reel cover, Lunar New Year",0.8],
+        ["assets/ds-lny-sign.png","Lunar New Year signage",0.75],
+        ["uploads/Screenshot 2026-11-03 at 12.39.01 AM.png","Email, Celebrate Lunar New Year",0.843],
+        ["uploads/Screenshot 2026-11-03 at 12.39.37 AM.png","A Season in Red, Lunar New Year",0.759]
+      ]]
+    ];
+    return { groups: G.map(([title, c, items]) => ({ title, carousel: false, feature: "", even: true, grid: false, bg: c.bg, fg: c.fg, items: items.map(([src, label, ar, big]) => ({ src, label, ar: ar || 1, grow: (ar || 1), basis: Math.round((ar || 1) * 190) + 'px', maxW: 'none', isVideo: /\.mp4$/i.test(src), isImg: !/\.mp4$/i.test(src), videoRef: (el) => { if (!el) return; el.muted = true; el.defaultMuted = true; el.loop = true; const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } })) })) };
+  }
+}
+</script>
+</body>
+</html>

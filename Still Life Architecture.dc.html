@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="image-slot.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #E6E4E0; }
+  * { box-sizing: border-box; }
+  a { color: #25190E; text-decoration: none; }
+  a:hover { color: #9AA3B6; }
+  ::selection { background: #25190E; color: #E6E4E0; }
+
+  @keyframes roles-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (max-width: 700px) {
+    [data-roles-wrap] { overflow: hidden; }
+    [data-roles] { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 32px !important; width: max-content; padding-right: 32px; white-space: nowrap; animation: roles-marquee 28s linear infinite; }
+    [data-roles-dup] { display: contents !important; }
+  }
+  @media (max-width: 700px) and (prefers-reduced-motion: reduce) { [data-roles] { animation: none; } }
+</style>
+</helmet>
+
+<div style="background: #E6E4E0; color: #25190E; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; text-wrap: pretty;">
+
+  <header style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px clamp(20px, 2.5vw, 40px); font-size: 13px; text-transform: uppercase;">
+    <a href="Projects.dc.html">← Projects</a>
+    <a href="Leah Kenny Portfolio v2.dc.html">Leah Kenny</a>
+  </header>
+
+  <section style="padding: clamp(64px, 12vh, 140px) clamp(20px, 2.5vw, 40px) clamp(40px, 6vh, 64px);">
+    <h1 style="margin: 0; font-weight: 700; font-size: clamp(40px, 6.6vw, 110px); line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase;">Architecture &amp; Retail Photography</h1>
+    <p style="margin: 20px 0 0; max-width: 820px; font-size: 13px; line-height: 1.45;">As a new destination in New York, Belmont Park Village needed a steady stream of imagery showing that it’s an elevated place to shop and spend a full day out. This collection of imagery ran across owned channels and ran in national publications including Vogue, The New York Times, Harper’s Bazaar and WWD. The consistent goal is to capture the Village at its peak moments, showcase high-impact brands, and reveal the luxury shop-fit of each boutique.</p>
+    <p style="margin: 16px 0 0; max-width: 820px; font-size: 13px; line-height: 1.45;"><strong>Leah’s Role:</strong> Produced a monthly photography program for new store openings, with assets used across web, social, email and press.</p>
+  </section>
+  <div style="background: #25190E; padding: clamp(28px, 4vh, 40px) clamp(20px, 2.5vw, 40px) 0;" data-roles-wrap="">
+    <div data-roles="" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA3B6;">
+      <span>Creative Direction</span><span>Production</span><span>Photography</span><span>Retouching</span><span data-roles-dup="" aria-hidden="true" style="display: none;"><span>Creative Direction</span><span>Production</span><span>Photography</span><span>Retouching</span></span>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: flex-end; padding: clamp(28px, 4vh, 40px) clamp(20px, 2.5vw, 40px) 0; background: #25190E;">
+    <div style="position: relative; width: min(100%, 68vw); aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="uploads/Screenshot 2026-10-04 at 6.38.21 PM.png" alt="Belmont Park Village" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+  </div>
+
+  <section style="background: #25190E; color: #E6E4E0; padding: clamp(48px, 8vh, 96px) clamp(20px, 2.5vw, 40px) clamp(24px, 3vh, 32px);">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px 48px;">
+    <h2 style="margin: 0; font-weight: 400; font-style: italic; font-size: clamp(24px, 3.2vw, 52px); line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; color: #9AA3B6;">CAPTURING A SENSE OF PLACE</h2>
+    </div>
+  </section>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); padding: 0 clamp(20px, 2.5vw, 40px) clamp(12px, 2vw, 24px); background: #25190E;">
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="uploads/Screenshot 2026-10-04 at 7.05.27 PM.png" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="uploads/Screenshot 2026-10-04 at 7.04.54 PM.png" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); padding: 0 clamp(20px, 2.5vw, 40px) clamp(12px, 2vw, 24px); background: linear-gradient(to bottom, #25190E 0, #25190E 40%, #E6E4E0 40%, #E6E4E0 100%);">
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-busymall4.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="uploads/Belmont Park Village_Mall 2-6 (1).jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+  </div>
+
+  <p style="margin: 0; padding: clamp(24px, 4vh, 40px) clamp(20px, 2.5vw, 40px) clamp(32px, 6vh, 64px); max-width: calc(380px + 2 * clamp(20px, 2.5vw, 40px)); font-size: 12px; line-height: 1.45;">With the challenge of moving beyond traditional outlet perceptions, boutique photography played a key role in shaping the Village's visual identity. Every image was intended to communicate an elevated retail experience and reinforce its positioning as a luxury destination.</p>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); padding: 0 clamp(20px, 2.5vw, 40px) clamp(12px, 2vw, 24px); background: #E6E4E0;">
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-monica.jpg?v=3" alt="Monica Vinader" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-billyreid.jpg" alt="Billy Reid" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); padding: 0 clamp(20px, 2.5vw, 40px) clamp(12px, 2vw, 24px); background: linear-gradient(to bottom, #E6E4E0 0, #E6E4E0 60%, #25190E 60%, #25190E 100%);">
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-farmrio.jpg" alt="Farm Rio" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-twp.jpg" alt="TWP" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+  </div>
+
+  <section style="background: #25190E; color: #E6E4E0; display: flex; justify-content: flex-end; padding: clamp(24px, 4vh, 40px) clamp(20px, 2.5vw, 40px) clamp(32px, 6vh, 64px);">
+    <p style="margin: 0; width: calc(50% - clamp(6px, 1vw, 12px)); max-width: 380px; font-size: 12px; line-height: 1.45;">A curated library of digital and film photography captures the character of the Village, from its storefronts to its architectural details, painting a picture of a destination made for exploring, discovering, and lingering for hours.</p>
+  </section>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); padding: 0 clamp(20px, 2.5vw, 40px) clamp(12px, 2vw, 24px); background: #25190E;">
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-thom.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-mall6.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); padding: 0 clamp(20px, 2.5vw, 40px) clamp(12px, 2vw, 24px); background: #25190E;">
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-film2.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+    <div style="position: relative; width: 100%; aspect-ratio: 3 / 2; background: #C4C0B8;"><img src="assets/arch-janie.jpg" alt="" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover;"></div>
+  </div>
+  <div style="background: #25190E; height: clamp(24px, 4vh, 48px);"></div>
+  <section style="background: #E6E4E0; color: #25190E; padding: clamp(64px, 10vh, 112px) clamp(20px, 2.5vw, 40px) clamp(32px, 5vh, 48px); display: flex; flex-direction: column; gap: clamp(24px, 4vh, 40px);">
+    <a href="mailto:leahkenny11@gmail.com?subject=Let%27s%20work%20together" target="_top" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3em; font-weight: 400; font-size: clamp(32px, 5vw, 80px); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; color: #25190E;" style-hover="color: #9AA3B6;">Work with Leah<span style="font-style: italic;">→</span></a>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding-top: 20px; border-top: 1px solid #C4C0B8; font-size: 13px;">
+      <a href="mailto:leahkenny11@gmail.com?subject=Let%27s%20work%20together" target="_top">leahkenny11@gmail.com</a>
+      <a href="https://instagram.com/leahkenny11" target="_blank" rel="noopener">@leahkenny11</a>
+      <span style="text-transform: uppercase; letter-spacing: 0.04em;">Based in New York City</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+</body>
+</html>

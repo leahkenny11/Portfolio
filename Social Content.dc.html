@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  html, body { margin: 0; padding: 0; background: #E6E4E0; }
+  * { box-sizing: border-box; }
+  a { color: #25190E; text-decoration: none; }
+  a:hover { color: #9AA3B6; }
+  ::selection { background: #25190E; color: #E6E4E0; }
+
+  @keyframes roles-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (max-width: 700px) {
+    [data-roles-wrap] { overflow: hidden; }
+    [data-roles] { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 32px !important; width: max-content; padding-right: 32px; white-space: nowrap; animation: roles-marquee 28s linear infinite; }
+    [data-roles-dup] { display: contents !important; }
+  }
+  @media (max-width: 700px) and (prefers-reduced-motion: reduce) { [data-roles] { animation: none; } }
+</style>
+</helmet>
+
+<div style="background: #E6E4E0; color: #25190E; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; text-wrap: pretty;">
+
+  <header style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px clamp(20px, 2.5vw, 40px); font-size: 13px; text-transform: uppercase;">
+    <a href="Projects.dc.html">← Projects</a>
+    <a href="Leah Kenny Portfolio v2.dc.html">Leah Kenny</a>
+  </header>
+
+  <section style="padding: clamp(64px, 12vh, 140px) clamp(20px, 2.5vw, 40px) clamp(40px, 6vh, 64px);">
+    <h1 style="margin: 0; font-weight: 700; font-size: clamp(40px, 6.6vw, 110px); line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase;">Social Media Strategy</h1>
+    <p style="margin: 20px 0 0; max-width: 820px; font-size: 13px; line-height: 1.45;">Leah has owned Belmont Park Village’s messaging strategy since opening day. Each month she sets the messaging across channels, led by Instagram, and runs the content from concept to post.</p>
+    <p style="margin: 16px 0 0; max-width: 820px; font-size: 13px; line-height: 1.45;"><strong>Leah’s Role:</strong> Social strategy lead, owning the content plan, production and publishing.</p>
+  </section>
+  <div style="background: #25190E; padding: clamp(28px, 4vh, 40px) clamp(20px, 2.5vw, 40px) 0;" data-roles-wrap="">
+    <div data-roles="" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #9AA3B6;">
+      <span>Strategy</span><span>Concepting</span><span>Scriptwriting</span><span>Videography</span><span>Editing</span><span>Styling</span><span>Posting strategy</span><span>Brand approvals</span><span data-roles-dup="" aria-hidden="true" style="display: none;"><span>Strategy</span><span>Concepting</span><span>Scriptwriting</span><span>Videography</span><span>Editing</span><span>Styling</span><span>Posting strategy</span><span>Brand approvals</span></span>
+    </div>
+  </div>
+
+
+  <section style="background: #25190E; color: #E6E4E0; padding: clamp(56px, 9vh, 104px) 0 clamp(48px, 8vh, 88px);">
+    <h2 style="margin: 0 0 clamp(16px, 2vw, 28px); padding: 0 clamp(20px, 2.5vw, 40px); font-weight: 400; font-style: italic; font-size: clamp(24px, 3.2vw, 52px); line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; color: #9AA3B6;">Reels</h2>
+    <div style="display: flex; justify-content: space-between; gap: 22px; overflow-x: auto; padding: 0 clamp(20px, 2.5vw, 40px) 12px; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(20px, 2.5vw, 40px);">
+      <sc-for list="{{ reels }}" as="r" hint-placeholder-count="5">
+        <figure style="margin: 0; flex: 1 0 clamp(180px, 17vw, 240px); max-width: 300px; display: flex; flex-direction: column; gap: 12px; scroll-snap-align: start;">
+          <div style="position: relative; width: 100%; aspect-ratio: 9 / 19; border: 1px solid #9AA3B6; border-radius: 30px; padding: 7px;">
+            <div style="position: relative; width: 100%; height: 100%; border-radius: 23px; overflow: hidden; background: #3e3226;">
+              <video ref="{{ r.videoRef }}" autoplay="" loop="" playsinline="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;">
+            <span>{{ r.title }}</span>
+            <button type="button" onClick="{{ r.toggleSound }}" style="border: 0; background: none; padding: 0; font: inherit; color: #9AA3B6; cursor: pointer;">{{ r.soundLabel }}</button>
+          </div>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-wrap: wrap; gap: 40px clamp(32px, 4vw, 64px); align-items: flex-start; padding: clamp(64px, 10vh, 120px) clamp(20px, 2.5vw, 40px) clamp(64px, 10vh, 120px);">
+    <div style="flex: 7 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 40px;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;">Instagram Growth Since Launch</span>
+        <p style="margin: 0; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.35; letter-spacing: -0.01em; max-width: 36ch;">Built the Belmont Park Village account from launch to 45K followers.</p>
+      </div>
+      <svg viewBox="0 0 600 260" style="width: 100%; height: auto; display: block;" role="img" aria-label="Followers grew from 0 at launch to 45K">
+        <line x1="40" y1="220" x2="580" y2="220" stroke="#C4C0B8" stroke-width="1"></line>
+        <line x1="40" y1="30" x2="580" y2="30" stroke="#C4C0B8" stroke-width="1" stroke-dasharray="3 4"></line>
+        <path d="M40 220 L580 30" fill="none" stroke="#25190E" stroke-width="2"></path>
+        <circle cx="40" cy="220" r="4" fill="#25190E"></circle>
+        <circle cx="580" cy="30" r="5" fill="#9AA3B6"></circle>
+        <text x="40" y="246" font-size="12" fill="#25190E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">Launch, 2024</text>
+        <text x="580" y="246" font-size="12" fill="#25190E" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">Today</text>
+        <text x="570" y="20" font-size="14" font-weight="700" fill="#25190E" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">45K</text>
+        <text x="52" y="212" font-size="14" font-weight="700" fill="#25190E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">0</text>
+      </svg>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 24px; border-top: 1px solid #C4C0B8; padding-top: 24px;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-weight: 700; font-size: clamp(32px, 3.2vw, 48px); letter-spacing: -0.04em; line-height: 1;">0 → 45K</span>
+          <span style="font-size: 13px;">followers</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-weight: 700; font-size: clamp(32px, 3.2vw, 48px); letter-spacing: -0.04em; line-height: 1;">2.3M+</span>
+          <span style="font-size: 13px;">organic reach</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-weight: 700; font-size: clamp(32px, 3.2vw, 48px); letter-spacing: -0.04em; line-height: 1;">2%</span>
+          <span style="font-size: 13px;">average engagement rate</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-weight: 700; font-size: clamp(32px, 3.2vw, 48px); letter-spacing: -0.04em; line-height: 1;">~80</span>
+          <span style="font-size: 13px;">posts a month, about 1,875 new followers a month, about 900 interactions per post</span>
+        </div>
+      </div>
+      <span style="font-size: 11px;">Benchmark: Instagram median engagement across all industries is 0.36%; top 25% of brands 1.05%. Rival IQ, 2025 Social Media Industry Benchmark Report.</span>
+    </div>
+    <div style="flex: 4 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 12px;">
+      <a href="https://www.instagram.com/belmontparkvillage/" target="_blank" rel="noopener" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #25190E;">@belmontparkvillage grid ↗</a>
+      <div style="height: clamp(420px, 60vh, 640px); overflow-y: auto; border: 1px solid #25190E; border-radius: 30px; padding: 7px;">
+        <a href="https://www.instagram.com/belmontparkvillage/" target="_blank" rel="noopener" aria-label="View @belmontparkvillage on Instagram" style="border-radius: 23px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer;">
+          <img src="uploads/IMG_2843.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="uploads/IMG_2844.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="uploads/IMG_2845.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-02.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-03.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-04.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-05.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-06.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-07.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-08.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-09.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-10.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-11.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-12.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-13.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-14.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-15.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-16.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-17.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-18.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-19.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-20.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-21.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-22.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-23.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-24.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          <img src="assets/ig-25.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+        </a>
+      </div>
+    </div>
+  </section>
+  <section style="background: #25190E; color: #E6E4E0; padding: clamp(56px, 9vh, 104px) 0 clamp(48px, 8vh, 88px);">
+    <h2 style="margin: 0 0 clamp(16px, 2vw, 28px); padding: 0 clamp(20px, 2.5vw, 40px); font-weight: 400; font-style: italic; font-size: clamp(24px, 3.2vw, 52px); line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; color: #9AA3B6;">More Reels</h2>
+    <div style="display: flex; justify-content: space-between; gap: 22px; overflow-x: auto; padding: 0 clamp(20px, 2.5vw, 40px) 12px; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(20px, 2.5vw, 40px);">
+      <sc-for list="{{ reels2 }}" as="r" hint-placeholder-count="5">
+        <figure style="margin: 0; flex: 1 0 clamp(180px, 17vw, 240px); max-width: 300px; display: flex; flex-direction: column; gap: 12px; scroll-snap-align: start;">
+          <div style="position: relative; width: 100%; aspect-ratio: 9 / 19; border: 1px solid #9AA3B6; border-radius: 30px; padding: 7px;">
+            <div style="position: relative; width: 100%; height: 100%; border-radius: 23px; overflow: hidden; background: #3e3226;">
+              <sc-if value="{{ r.hasVideo }}" hint-placeholder-val="{{ false }}">
+                <video ref="{{ r.videoRef }}" autoplay="" loop="" playsinline="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+              </sc-if>
+              <sc-if value="{{ r.empty }}" hint-placeholder-val="{{ true }}">
+                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #9AA3B6;">Reel to come</div>
+              </sc-if>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;">
+            <span>{{ r.title }}</span>
+            <button type="button" onClick="{{ r.toggleSound }}" style="border: 0; background: none; padding: 0; font: inherit; color: #9AA3B6; cursor: pointer;">{{ r.soundLabel }}</button>
+          </div>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+  <section style="background: #E6E4E0; color: #25190E; padding: clamp(64px, 10vh, 112px) clamp(20px, 2.5vw, 40px) clamp(32px, 5vh, 48px); display: flex; flex-direction: column; gap: clamp(24px, 4vh, 40px);">
+    <a href="mailto:leahkenny11@gmail.com?subject=Let%27s%20work%20together" target="_top" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3em; font-weight: 400; font-size: clamp(32px, 5vw, 80px); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; color: #25190E;" style-hover="color: #9AA3B6;">Work with Leah<span style="font-style: italic;">→</span></a>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding-top: 20px; border-top: 1px solid #C4C0B8; font-size: 13px;">
+      <a href="mailto:leahkenny11@gmail.com?subject=Let%27s%20work%20together" target="_top">leahkenny11@gmail.com</a>
+      <a href="https://instagram.com/leahkenny11" target="_blank" rel="noopener">@leahkenny11</a>
+      <span style="text-transform: uppercase; letter-spacing: 0.04em;">Based in New York City</span>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const REEL_VIDEOS = ["uploads/DD_NYC_V3_2.mp4", "uploads/copy_F578D412-5E82-4A82-955E-17A55838145F.mp4", "uploads/MEMBERSHIP_V2.mp4", "uploads/copy_8AD73A90-9A18-4055-8790-075F2E7FDCB3.mp4", "uploads/copy_11419F62-D979-4B2F-9678-35A000E51237.mp4"];
+const REEL_VIDEOS_2 = ["uploads/V1_TH 2.mp4", "uploads/BELMONt PARK VILLAGE HALLOWEEN 9x16 V2.mp4", "uploads/copy_D10CA1C2-AF71-4BCA-87FB-446B3B98DAE6.Mp4", "uploads/v2.mov.mp4", "uploads/V2 2.mov.mp4"];
+class Component extends DCLogic {
+  state = { sound: null };
+  renderVals() {
+    const S = this.state;
+    return {
+      reels: REEL_VIDEOS.map((src, i) => ({
+        videoRef: (el) => {
+          if (!el) return;
+          el.loop = true; el.muted = S.sound !== i; el.defaultMuted = true;
+          if (el.dataset.src !== src) { el.dataset.src = src; el.src = src; }
+          const p = el.play && el.play(); if (p && p.catch) p.catch(() => {});
+        },
+        title: "Reel " + String(i + 1).padStart(2, "0"),
+        soundLabel: S.sound === i ? "Sound on" : "Sound off",
+        toggleSound: () => this.setState(s => ({ sound: s.sound === i ? null : i }))
+      })),
+      reels2: (REEL_VIDEOS_2.length ? REEL_VIDEOS_2 : ["", "", "", "", ""]).map((src, j) => {
+        const i = 100 + j;
+        return {
+          hasVideo: !!src, empty: !src,
+          videoRef: (el) => {
+            if (!el || !src) return;
+            el.loop = true; el.muted = S.sound !== i; el.defaultMuted = true;
+            if (el.dataset.src !== src) { el.dataset.src = src; el.src = src; }
+            const p = el.play && el.play(); if (p && p.catch) p.catch(() => {});
+          },
+          title: "Reel " + String(j + 1).padStart(2, "0"),
+          soundLabel: src ? (S.sound === i ? "Sound on" : "Sound off") : "",
+          toggleSound: () => src && this.setState(s => ({ sound: s.sound === i ? null : i }))
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

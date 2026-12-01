@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  html, body { margin: 0; padding: 0; background: #25190E; }
+  * { box-sizing: border-box; }
+  a { color: #E6E4E0; text-decoration: none; }
+  a:hover { color: #C4C0B8; }
+  ::selection { background: #E6E4E0; color: #25190E; }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #25190E; color: #E6E4E0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column;">
+
+  <header style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px clamp(20px, 2.5vw, 40px); font-size: 13px; text-transform: uppercase;">
+    <a href="Leah Kenny Portfolio v2.dc.html">← Home</a>
+    <a href="Leah Kenny Portfolio v2.dc.html">Leah Kenny</a>
+  </header>
+
+  <div style="padding: clamp(48px, 10vh, 120px) clamp(20px, 2.5vw, 40px) 20px; font-size: clamp(12px, 0.95vw, 14px); text-transform: uppercase;">Projects</div>
+
+  <nav style="flex: 1; display: flex; flex-direction: column; padding: 0 clamp(20px, 2.5vw, 40px) clamp(48px, 8vh, 96px);">
+    <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+      <a href="{{ it.href }}" style="flex: 1 1 auto; display: flex; align-items: center; gap: clamp(16px, 3vw, 48px); padding: clamp(14px, 2vh, 24px) 0; border-top: 1px solid #3e3226; transition: padding-left 300ms ease, color 200ms ease;" style-hover="padding-left: clamp(12px, 2vw, 32px); color: #C4C0B8;">
+        <span style="flex: 0 0 auto; width: 3ch; font-size: clamp(12px, 0.95vw, 14px); font-variant-numeric: tabular-nums; color: #9AA3B6;">{{ it.num }}</span>
+        <span style="font-size: clamp(36px, 4.5vw, 80px); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; text-wrap: balance;">{{ it.label }}</span>
+      </a>
+    </sc-for>
+    <div style="border-top: 1px solid #3e3226;"></div>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const L = ["Commercial Campaigns", "Architecture & Retail Photography", "Seasonal Photoshoots", "Campaign Expression", "Social Media Strategy", "Private Event Production"];
+    return { items: L.map((label, i) => ({ label, num: String(i + 1).padStart(2, "0"), href: ["Art Direction.dc.html", "Still Life Architecture.dc.html", "Still Life Product.dc.html", "Campaign Expressions.dc.html", "Social Content.dc.html", "Event Production.dc.html"][i] || "#" })) };
+  }
+}
+</script>
+</body>
+</html>

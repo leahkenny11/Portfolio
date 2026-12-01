@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./image-slot.js"></script>
+<style>
+  html, body { margin: 0; padding: 0; background: #E6E4E0; }
+  * { box-sizing: border-box; }
+  a { color: #25190E; text-decoration: none; }
+  a:hover { color: #C4C0B8; }
+  ::selection { background: #25190E; color: #E6E4E0; }
+  html { scroll-behavior: smooth; }
+  @keyframes lk-marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @keyframes lk-marquee-rev { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes lk-menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div id="top" style="min-height: 100vh; background: #E6E4E0; color: #25190E; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 15px; -webkit-font-smoothing: antialiased; text-wrap: pretty;">
+
+  <header style="position: sticky; top: 0; z-index: 40; background: #E6E4E0; padding-left: clamp(20px, 2.5vw, 40px); padding-right: clamp(20px, 2.5vw, 40px);">
+    <div style="display: flex; align-items: baseline; gap: 24px; padding: 16px 0; font-size: 13px; line-height: normal; text-transform: uppercase;">
+
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+        <nav style="display: flex; align-items: baseline; gap: 24px;">
+          <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+            <a href="{{ n.href }}" ref="{{ n.ref }}" style="display: inline-block; white-space: nowrap; padding-bottom: 2px; background-image: linear-gradient(#25190E, #25190E); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size 260ms ease, color 200ms ease;" style-hover="background-size: 100% 1px;">{{ n.label }}</a>
+          </sc-for>
+          <div onMouseEnter="{{ openContact }}" onMouseLeave="{{ closeContact }}" style="position: relative;">
+            <a href="mailto:leahkenny11@gmail.com" style="display: inline-flex; align-items: center; gap: 7px; padding-bottom: 2px; background-image: linear-gradient(#25190E, #25190E); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size 260ms ease;" style-hover="background-size: 100% 1px;">
+              Contact
+              <span ref="{{ burgerRef }}" style="display: inline-flex; flex-direction: column; justify-content: center; gap: 2.5px; width: 11px; transition: transform 260ms ease;">
+                <span style="display: block; height: 1px; background: currentColor;"></span>
+                <span style="display: block; height: 1px; background: currentColor;"></span>
+              </span>
+            </a>
+            <sc-if value="{{ contactOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; top: 100%; right: 0; padding-top: 10px;">
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding: 12px 14px; background: #E6E4E0; border: 1px solid #C4C0B8; white-space: nowrap; animation: lk-menu-in 200ms ease both;">
+                  <a href="mailto:leahkenny11@gmail.com" style="display: inline-block; padding-bottom: 1px; background-image: linear-gradient(#25190E, #25190E); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size 240ms ease;" style-hover="background-size: 100% 1px;">Email</a>
+                  <a href="https://instagram.com/leahkenny11" target="_blank" rel="noopener" style="display: inline-block; padding-bottom: 1px; background-image: linear-gradient(#25190E, #25190E); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size 240ms ease;" style-hover="background-size: 100% 1px;">Instagram</a>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </nav>
+      </sc-if>
+
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+      <nav style="display: flex; flex-direction: column; gap: 14px; padding: 12px 0 24px; border-top: 1px solid #C4C0B8; font-size: 26px; font-weight: 400; animation: lk-menu-in 200ms ease both;">
+        <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+          <a href="{{ n.href }}" onClick="{{ closeMenu }}">{{ n.label }}</a>
+        </sc-for>
+        <a href="mailto:leahkenny11@gmail.com" onClick="{{ closeMenu }}">Email</a>
+        <a href="https://instagram.com/leahkenny11" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </sc-if>
+  </header>
+
+  <section style="display: flex; flex-direction: column; padding: clamp(16px, 3vh, 40px) 0 0; color: #25190E;">
+    <h1 style="margin: 0; padding: 0 clamp(20px, 2.5vw, 40px); font-weight: 400; font-size: clamp(46px, 9vw, 156px); line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap;"><span style="display: inline-block; margin-left: -0.05em;">Leah Kenny</span></h1>
+    <div style="flex: 1; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: flex-end; gap: 40px 0; padding: clamp(32px, 6vh, 72px) clamp(20px, 7vw, 96px) clamp(32px, 6vh, 72px) clamp(20px, 2.5vw, 40px);">
+      <div style="flex: 0 0 calc(58vw - clamp(20px, 2.5vw, 40px)); min-width: min(100%, 420px); align-self: stretch; display: flex; flex-direction: column; gap: 36px;"><div style="max-width: 420px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 36px;">
+        <div style="display: flex; flex-direction: column; gap: 16px; font-size: 13px; line-height: 1.45; max-width: 380px;">
+          <p style="margin: 0; font-weight: 700; font-size: clamp(18px, 1.8vw, 26px); line-height: 1.1; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance;">Creative strategist and producer specializing in luxury retail and experiential marketing</p>
+        </div>
+        <span style="font-weight: 700; font-size: clamp(14px, 1.1vw, 16px); text-transform: uppercase;">Based in New York City</span>
+        <div style="display: flex; flex-direction: column; gap: 36px;">
+        <div style="display: flex; flex-direction: column; gap: 2px; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.35; text-transform: uppercase;">
+          <span>Email: <a href="mailto:leahkenny11@gmail.com" target="_top" style="text-transform: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;" style-hover="color: #9AA3B6;">leahkenny11@gmail.com</a></span>
+          <span>Phone: <a href="tel:+12149098516" target="_top" style="color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;" style-hover="color: #9AA3B6;">214.909.8516</a></span>
+          <span>Instagram: <a href="https://instagram.com/leahkenny11" target="_blank" rel="noopener" style="text-transform: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;" style-hover="color: #9AA3B6;">@leahkenny11</a></span>
+        </div>
+        </div>
+      </div></div>
+      <div style="flex: 1 1 0; min-width: 220px; max-width: 440px; margin: 0;">
+        <img src="assets/portrait-polaroid.png" alt="Leah Kenny" style="display: block; width: 100%; height: auto; margin-left: -16.4%; margin-top: -14.4%; margin-bottom: -14.2%;">
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #25190E; color: #E6E4E0; padding: clamp(56px, 9vh, 104px) 0 clamp(64px, 10vh, 120px);">
+    <p style="margin: 0; padding: 0 clamp(20px, 2.5vw, 40px); max-width: 1180px; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.45;">Leah joined Belmont Park Village as its first Marketing Coordinator in 2024, when The Bicester Collection, a global network of luxury shopping destinations, opened its first US Village. She helped build the Village's brand identity through launch and continued expansion, and was promoted to Creative &amp; Content Manager within two years.</p>
+    <p style="margin: 1em 0 0; padding: 0 clamp(20px, 2.5vw, 40px); max-width: 1180px; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.45;">On a lean team, she shapes the Village's communications strategy and takes creative from concept to finished work across owned and paid social, campaign production, email, website UX, in-Village design, on-site experiences and out-of-home advertising. Her work ranges from seasonal photoshoots and social video to boutique openings and experience-led campaigns. Since the Village launched in 2024, she has grown its Instagram community from zero to 45K followers.</p>
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 520px; margin: clamp(96px, 16vh, 180px) 0 clamp(40px, 6vh, 72px) clamp(20px, calc((100vw - 710px) * 100), max(58vw, calc(clamp(20px, 2.5vw, 40px) + 420px))); padding-right: 20px; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.45;">
+      <p style="margin: 0; font-weight: 700;">At her core, Leah is a builder and a producer.</p>
+      <p style="margin: 0;">She thrives between the big idea and the finished product: shaping the creative, bringing the right people together, solving problems on the fly and getting the work across the finish line.</p>
+    </div>
+    <a href="Projects.dc.html" style="display: flex; gap: 10px; align-items: baseline; width: max-content; margin-top: clamp(56px, 8vh, 96px); padding: 0 clamp(20px, 2.5vw, 40px) 24px; font-size: clamp(12px, 0.95vw, 14px); text-transform: uppercase; color: #9AA3B6;" style-hover="color: #C4C0B8;">Projects <span>→</span></a>
+    <a href="Projects.dc.html" aria-label="View projects" style="display: block; overflow: hidden; height: clamp(300px, 34vw, 560px); cursor: pointer;">
+      <div style="display: flex; width: max-content; height: 100%; animation: lk-marquee 120s linear infinite; will-change: transform;"><div style="display: flex; flex-shrink: 0; height: 100%;"><img src="assets/ad-24.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-m5.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-monica.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ev1-2.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ds-billboard-situ.png" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad-13.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-s1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-farmrio.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad-7.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-n1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-billyreid.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad-21.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="uploads/pasted-1790551488903-0.png" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-e1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-twp.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad-2.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-13.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"></div><div style="display: flex; flex-shrink: 0; height: 100%;"><img src="assets/ad-24.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-m5.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-monica.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ev1-2.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ds-billboard-situ.png" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad-13.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-s1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-farmrio.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad-7.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-n1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-billyreid.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad-21.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="uploads/pasted-1790551488903-0.png" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-e1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-twp.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad-2.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-13.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"></div></div>
+    </a>
+    <div style="padding: clamp(64px, 10vh, 112px) clamp(20px, 2.5vw, 40px);">
+      <div style="position: relative; width: 100%; aspect-ratio: 16 / 9;" ref="{{ introWrapRef }}">
+        <button type="button" onClick="{{ toggleIntroSound }}" style="position: absolute; left: 0; top: calc(100% + 10px); border: 0; background: none; padding: 0; font: inherit; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #25190E; cursor: pointer;">{{ introSoundLabel }}</button>
+        <video ref="{{ introVideoRef }}" autoplay="" loop="" playsinline="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #25190E;"></video>
+      </div>
+    </div>
+    <a href="Projects.dc.html" style="display: flex; gap: 10px; align-items: baseline; width: max-content; margin-top: clamp(56px, 8vh, 96px); padding: 0 clamp(20px, 2.5vw, 40px) 24px; font-size: clamp(12px, 0.95vw, 14px); text-transform: uppercase; color: #9AA3B6;" style-hover="color: #C4C0B8;">Projects <span>→</span></a>
+    <a href="Projects.dc.html" aria-label="View projects" style="display: block; overflow: hidden; height: clamp(300px, 34vw, 560px); cursor: pointer;">
+      <div style="display: flex; width: max-content; height: 100%; animation: lk-marquee 120s linear infinite; will-change: transform;"><div style="display: flex; flex-shrink: 0; height: 100%;"><img src="assets/ad2-1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-film2.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ev1-3.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad2-3.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-m7.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-thom.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad2-5.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-m1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-busymall4.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad2-7.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-m6.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"></div><div style="display: flex; flex-shrink: 0; height: 100%;"><img src="assets/ad2-1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-film2.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ev1-3.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad2-3.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-m7.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-thom.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad2-5.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-m1.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/arch-busymall4.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/ad2-7.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"><img src="assets/sp-m6.jpg" alt="" decoding="async" loading="lazy" style="display: block; height: 100%; width: auto; flex-shrink: 0;"></div></div>
+    </a>
+  </section>
+
+  <section style="background: #25190E; color: #E6E4E0; padding: clamp(24px, 4vh, 48px) 0 clamp(64px, 10vh, 112px);">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 0 clamp(20px, 2.5vw, 40px) 24px;">
+      <a href="Social Content.dc.html" style="font-size: clamp(12px, 0.95vw, 14px); text-transform: uppercase; color: #9AA3B6;" style-hover="color: #C4C0B8;">Social Media Strategy →</a>
+    </div>
+    <div style="display: flex; justify-content: space-between; gap: 22px; overflow-x: auto; padding: 0 clamp(20px, 2.5vw, 40px) 12px; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(20px, 2.5vw, 40px);">
+      <sc-for list="{{ reels }}" as="r" hint-placeholder-count="5">
+        <figure style="margin: 0; flex: 1 0 clamp(180px, 17vw, 240px); max-width: 300px; display: flex; flex-direction: column; gap: 12px; scroll-snap-align: start;">
+          <a href="Social Content.dc.html" style="display: block; position: relative; width: 100%; aspect-ratio: 9 / 19; border: 1px solid #9AA3B6; border-radius: 30px; padding: 7px;">
+            <div style="position: relative; width: 100%; height: 100%; border-radius: 23px; overflow: hidden; background: #3e3226;">
+              <sc-if value="{{ r.isVideo }}" hint-placeholder-val="{{ true }}">
+                <video ref="{{ r.videoRef }}" autoplay="" loop="" playsinline="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+              </sc-if>
+            </div>
+          </a>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;">
+            <span>{{ r.title }}</span>
+            <button type="button" onClick="{{ r.toggleSound }}" style="border: 0; background: none; padding: 0; font: inherit; color: #9AA3B6; cursor: pointer;">{{ r.soundLabel }}</button>
+          </div>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="work" style="background: #E6E4E0; color: #25190E; padding: clamp(96px, 16vh, 180px) clamp(20px, 2.5vw, 40px) clamp(48px, 8vh, 88px); display: flex; flex-direction: column; gap: clamp(32px, 5vh, 56px);">
+    
+    <a href="mailto:leahkenny11@gmail.com?subject=Let%27s%20work%20together" target="_top" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3em; font-weight: 400; font-size: clamp(44px, 8vw, 140px); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; color: #25190E;" style-hover="color: #9AA3B6;">work with Leah<span style="font-style: italic;">→</span></a>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding-top: 20px; border-top: 1px solid #C4C0B8; font-size: 13px;">
+      <a href="mailto:leahkenny11@gmail.com?subject=Let%27s%20work%20together" target="_top">leahkenny11@gmail.com</a>
+      <a href="https://instagram.com/leahkenny11" target="_blank" rel="noopener">@leahkenny11</a>
+      <span style="text-transform: uppercase; letter-spacing: 0.04em;">Based in New York City</span>
+    </div>
+  </section>
+
+  <sc-if value="{{ showArchive }}" hint-placeholder-val="{{ false }}">
+  <section id="campaigns" style="scroll-margin-top: 64px; padding-top: clamp(96px, 14vh, 160px);">
+
+    <sc-for list="{{ campaigns }}" as="c" hint-placeholder-count="3">
+      <article style="padding: 72px clamp(20px, 5vw, 80px) 0;">
+        <div data-reveal="1" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; padding-bottom: 22px; margin-bottom: 32px; border-bottom: 1px solid #C4C0B8;">
+          <span style="font-size: 12px; color: #8a8780; font-variant-numeric: tabular-nums;">{{ c.num }}</span>
+          <h3 style="margin: 0; font-weight: 700; font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -0.04em; line-height: 1.05;"><a href="{{ c.href }}">{{ c.title }}</a></h3>
+          <span style="font-size: 13px; color: #4a4842;">{{ c.meta }}</span>
+          <a href="{{ c.href }}" style="margin-left: auto; font-size: 13px; white-space: nowrap; padding-bottom: 2px; background-image: linear-gradient(#25190E, #25190E); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 1px;">View full gallery →</a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 40px clamp(32px, 4vw, 64px); align-items: flex-start;">
+          <div data-reveal="1" style="flex: 5 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 32px;">
+            <div ref="{{ c.heroWrapRef }}" style="position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;">
+              <sc-if value="{{ c.hasVideo }}" hint-placeholder-val="{{ false }}">
+                <video ref="{{ c.videoRef }}" autoplay="" loop="" playsinline="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #C4C0B8;"></video>
+              </sc-if>
+              <sc-if value="{{ c.noVideo }}" hint-placeholder-val="{{ true }}">
+                <image-slot id="{{ c.heroId }}" shape="rect" src="{{ c.heroSrc }}" placeholder="{{ c.heroLabel }}"></image-slot>
+              </sc-if>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <span style="font-size: 12px; color: #8a8780; font-variant: all-small-caps; letter-spacing: 0.07em;">Concept</span>
+              <p style="margin: 0; font-weight: 400; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; letter-spacing: -0.01em; max-width: 40ch; text-wrap: pretty; white-space: pre-line;">{{ c.concept }}</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <span style="font-size: 12px; color: #8a8780; font-variant: all-small-caps; letter-spacing: 0.07em;">Role</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <sc-for list="{{ c.tags }}" as="t" hint-placeholder-count="4">
+                  <span style="display: inline-flex; padding: 4px 11px; border: 1px solid #d6d3cc; border-radius: 999px; font-size: 12px; letter-spacing: 0.01em; color: #25190E;">{{ t }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <span style="font-size: 12px; color: #8a8780; font-variant: all-small-caps; letter-spacing: 0.07em;">Results</span>
+              <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 14px; line-height: 1.5;">
+                <sc-for list="{{ c.results }}" as="r" hint-placeholder-count="3">
+                  <li style="padding: 8px 0; border-top: 1px solid #C4C0B8; color: #4a4842;">{{ r }}</li>
+                </sc-for>
+              </ul>
+            </div>
+          </div>
+          <div data-reveal="1" onMouseEnter="{{ c.hoverOn }}" onMouseLeave="{{ c.hoverOff }}" style="flex: 6 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+            <div style="position: relative; width: 100%; aspect-ratio: 4 / 5; background: #E6E4E0; overflow: hidden;">
+              <sc-for list="{{ c.slides }}" as="sl" hint-placeholder-count="1">
+                <div ref="{{ sl.ref }}" style="position: absolute; inset: 0;">
+                  <sc-if value="{{ sl.isImage }}" hint-placeholder-val="{{ true }}">
+                    <image-slot id="{{ sl.id }}" shape="rect" fit="contain" src="{{ sl.src }}" placeholder="{{ sl.label }}"></image-slot>
+                  </sc-if>
+                  <sc-if value="{{ sl.isVideo }}" hint-placeholder-val="{{ false }}">
+                    <div ref="{{ sl.cropRef }}" style="position: absolute; inset: 0; margin: auto; overflow: hidden;">
+                      <video ref="{{ sl.videoRef }}" loop="" playsinline="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; display: block;"></video>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px;">
+              <span style="font-variant: all-small-caps; letter-spacing: 0.07em; color: #4a4842; font-size: 14px;">{{ c.slideLabel }}</span>
+              <div style="display: flex; align-items: center; gap: 18px;">
+                <span style="color: #8a8780; font-variant-numeric: tabular-nums;">{{ c.slideCounter }}</span>
+                <div style="display: flex; gap: 6px;">
+                  <button type="button" onClick="{{ c.prev }}" aria-label="Previous" style="width: 36px; height: 36px; border: 1px solid #d6d3cc; border-radius: 999px; background: none; font: inherit; font-size: 14px; color: #25190E; cursor: pointer;" style-hover="border-color: #25190E;">←</button>
+                  <button type="button" onClick="{{ c.next }}" aria-label="Next" style="width: 36px; height: 36px; border: 1px solid #d6d3cc; border-radius: 999px; background: none; font: inherit; font-size: 14px; color: #25190E; cursor: pointer;" style-hover="border-color: #25190E;">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+
+
+  <section id="motion" style="scroll-margin-top: 64px; padding-top: clamp(56px, 8vh, 88px);">
+    <div style="padding-left: clamp(20px, 5vw, 80px); padding-right: clamp(20px, 5vw, 80px);">
+      <div data-reveal="1" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px 40px; padding-bottom: 28px; border-bottom: 1px solid #C4C0B8;">
+        <h2 style="margin: 0; font-weight: 700; font-size: clamp(34px, 4vw, 60px); letter-spacing: -0.04em; line-height: 1;">Motion &amp; Social</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4a4842; max-width: 42ch;">Short-form reels for Instagram and TikTok.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 22px; overflow-x: auto; padding: 44px clamp(20px, 5vw, 80px) 12px; scroll-snap-type: x mandatory;">
+      <sc-for list="{{ reels }}" as="r" hint-placeholder-count="5">
+        <figure data-reveal="1" style="margin: 0; flex: 0 0 auto; width: clamp(180px, 17vw, 240px); display: flex; flex-direction: column; gap: 12px; scroll-snap-align: start;">
+          <div style="position: relative; width: 100%; aspect-ratio: 9 / 19; border: 1px solid #25190E; border-radius: 30px; padding: 7px;">
+            <div style="position: relative; width: 100%; height: 100%; border-radius: 23px; overflow: hidden;">
+              <sc-if value="{{ r.isImage }}" hint-placeholder-val="{{ true }}">
+                <image-slot id="{{ r.id }}" shape="rect" placeholder="{{ r.placeholder }}"></image-slot>
+              </sc-if>
+              <sc-if value="{{ r.isVideo }}" hint-placeholder-val="{{ false }}">
+                <video ref="{{ r.videoRef }}" autoplay="" loop="" playsinline="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #C4C0B8;"></video>
+              </sc-if>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px;">
+            <span>{{ r.title }}</span>
+            <button type="button" onClick="{{ r.toggleSound }}" style="border: 0; background: none; padding: 0; font: inherit; font-size: 12px; color: #25190E; cursor: pointer;">{{ r.soundLabel }}</button>
+          </div>
+        </figure>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 40px clamp(32px, 4vw, 64px); align-items: flex-start; padding: clamp(56px, 8vh, 96px) clamp(20px, 5vw, 80px) 0;">
+      <div data-reveal="1" style="flex: 7 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 40px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 12px; color: #8a8780; font-variant: all-small-caps; letter-spacing: 0.07em;">Instagram growth</span>
+          <p style="margin: 0; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.35; letter-spacing: -0.01em; max-width: 36ch;">Built the Belmont Park Village account from launch to nearly 43K followers.</p>
+        </div>
+        <svg viewBox="0 0 600 260" style="width: 100%; height: auto; display: block;" role="img" aria-label="Followers grew from 0 at launch to 43K">
+          <line x1="40" y1="220" x2="580" y2="220" stroke="#C4C0B8" stroke-width="1"></line>
+          <line x1="40" y1="30" x2="580" y2="30" stroke="#C4C0B8" stroke-width="1" stroke-dasharray="3 4"></line>
+          <path d="M40 220 L580 30" fill="none" stroke="#25190E" stroke-width="2"></path>
+          <circle cx="40" cy="220" r="4" fill="#25190E"></circle>
+          <circle cx="580" cy="30" r="5" fill="#25190E"></circle>
+          <text x="40" y="246" font-size="12" fill="#8a8780" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">Launch, 2024</text>
+          <text x="580" y="246" font-size="12" fill="#8a8780" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">Today</text>
+          <text x="570" y="20" font-size="14" font-weight="700" fill="#25190E" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">43K</text>
+          <text x="52" y="212" font-size="14" font-weight="700" fill="#25190E" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">0</text>
+        </svg>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 24px; border-top: 1px solid #C4C0B8; padding-top: 24px;">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-weight: 700; font-size: clamp(32px, 3.2vw, 48px); letter-spacing: -0.04em; line-height: 1;">0 → 43K</span>
+            <span style="font-size: 13px; color: #4a4842;">Followers since launch</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-weight: 700; font-size: clamp(32px, 3.2vw, 48px); letter-spacing: -0.04em; line-height: 1; color: #8a8780;">X.X%</span>
+            <span style="font-size: 13px; color: #4a4842;">Avg. engagement rate (to add)</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-weight: 700; font-size: clamp(32px, 3.2vw, 48px); letter-spacing: -0.04em; line-height: 1;">0.36%</span>
+            <span style="font-size: 13px; color: #4a4842;">Instagram median engagement, all industries. Top 25% of brands: 1.05%.</span>
+          </div>
+        </div>
+        <span style="font-size: 11px; color: #8a8780;">Benchmark: Rival IQ, 2025 Social Media Industry Benchmark Report.</span>
+      </div>
+      <div data-reveal="1" style="flex: 4 1 280px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-size: 12px; color: #8a8780; font-variant: all-small-caps; letter-spacing: 0.07em;">@belmontparkvillage grid</span>
+        <div style="height: clamp(420px, 60vh, 640px); overflow-y: auto; border: 1px solid #25190E; border-radius: 30px; padding: 7px;">
+          <div style="border-radius: 23px; overflow: hidden; display: flex; flex-direction: column;">
+            <img src="assets/ig-00.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-01.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-02.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-03.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-04.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-05.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-06.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-07.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-08.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-09.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-10.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-11.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-12.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-13.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-14.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-15.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-16.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-17.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-18.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-19.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-20.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-21.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-22.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-23.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-24.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+            <img src="assets/ig-25.jpg" alt="@belmontparkvillage Instagram feed" loading="lazy" style="display: block; width: 100%; height: auto;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="experiences" style="scroll-margin-top: 64px; padding: clamp(96px, 14vh, 160px) clamp(20px, 5vw, 80px) 0;">
+    <div data-reveal="1" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px 40px; padding-bottom: 28px; border-bottom: 1px solid #C4C0B8;">
+      <h2 style="margin: 0; font-weight: 700; font-size: clamp(34px, 4vw, 60px); letter-spacing: -0.04em; line-height: 1;">Private Event Production</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 22px; padding-top: 40px;">
+      <sc-for list="{{ experiences }}" as="e" hint-placeholder-count="2">
+        <figure data-reveal="1" style="margin: 0; display: flex; flex-direction: column; gap: 16px;">
+          <div style="position: relative; width: 100%; aspect-ratio: 3 / 2;">
+            <image-slot id="{{ e.id }}" shape="rect" placeholder="{{ e.title }}"></image-slot>
+          </div>
+          <figcaption style="display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -0.03em;">{{ e.title }}</span>
+            <span style="font-size: 14px; line-height: 1.5; color: #4a4842;">{{ e.line }}</span>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="about" style="scroll-margin-top: 64px; padding: clamp(96px, 14vh, 160px) clamp(20px, 5vw, 80px) 0;">
+    <div style="display: flex; flex-wrap: wrap; gap: 48px 64px; padding-top: 40px; border-top: 1px solid #C4C0B8;">
+      <div data-reveal="1" style="flex: 5 1 300px; position: relative; aspect-ratio: 4 / 5; max-width: 560px;">
+        <image-slot id="lk2-portrait" shape="rect" placeholder="Portrait or studio shot, 4:5"></image-slot>
+      </div>
+      <div data-reveal="1" style="flex: 7 1 340px; display: flex; flex-direction: column; gap: 40px;">
+        <h2 style="margin: 0; font-weight: 700; font-size: clamp(34px, 4vw, 60px); letter-spacing: -0.04em; line-height: 1;">About</h2>
+        <div style="display: flex; flex-direction: column; gap: 20px; max-width: 60ch; max-height: 300px; overflow-y: auto; padding-right: 16px; scrollbar-width: thin; scrollbar-color: #c9c6be transparent; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent); mask-image: linear-gradient(to bottom, #000 85%, transparent);">
+          <p style="margin: 0; font-weight: 400; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty;">Leah is a creative strategist and producer who turns ideas into experiences people actually want to engage with. Her work sits at the intersection of creative direction, production, brand, and experiential marketing, with a particular strength in taking an idea from concept through execution and making it happen in the real world.</p>
+          <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 1.6; color: #4a4842; text-wrap: pretty;">Currently, she leads creative strategy for Belmont Park Village, part of The Bicester Collection, where she has helped shape a new luxury destination from the ground up. Working across a lean team, she oversees creative across social, campaign production, email, web, paid and owned media, OOH, and on-site experiences, leading everything from seasonal shoots and content production to brand activations and major retail moments. Since launch, her work has helped grow the Village’s Instagram community to nearly 43K followers.</p>
+          <p style="margin: 0; font-weight: 400; font-size: 16px; line-height: 1.6; color: #4a4842; text-wrap: pretty;">At her core, Leah is a builder and a producer. She thrives in the space between the big idea and the finished product: developing the concept, bringing the right people together, solving problems on the fly, and pushing the work across the finish line. She is especially drawn to work that connects digital storytelling with physical experiences, creating campaigns that don’t just generate awareness, but give people a reason to show up.</p>
+        </div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 14px;">
+          <li style="display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #C4C0B8;">
+            <span style="color: #4a4842;">April 2024</span>
+            <span>Marketing Coordinator</span>
+          </li>
+          <li style="display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #C4C0B8; border-bottom: 1px solid #C4C0B8;">
+            <span style="color: #4a4842;">January 2026</span>
+            <span>Content &amp; Creative Manager</span>
+          </li>
+        </ol>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <p style="margin: 0; font-size: 14px; color: #4a4842;">For work and collaborations</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: clamp(22px, 2vw, 30px);">
+            <a href="mailto:leahkenny11@gmail.com" style="display: inline-block; padding-bottom: 2px; background-image: linear-gradient(#25190E, #25190E); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size 260ms ease;" style-hover="background-size: 100% 1px;">leahkenny11@gmail.com</a>
+            <a href="https://instagram.com/leahkenny11" target="_blank" rel="noopener" style="display: inline-block; padding-bottom: 2px; background-image: linear-gradient(#25190E, #25190E); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size 260ms ease;" style-hover="background-size: 100% 1px;">@leahkenny11</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </sc-if>
+
+  <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 0 clamp(20px, 2.5vw, 40px) 28px; font-size: 12px; color: #25190E; background: #E6E4E0;">
+    <span>© 2026 Leah Kenny</span>
+    <span>New York City</span>
+  </footer>
+
+  <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" style="position: fixed; inset: 0; z-index: 100; background: #E6E4E0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: lk-menu-in 220ms ease both;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 20px clamp(20px, 5vw, 80px); font-size: 13px;">
+        <span style="color: #4a4842; font-variant-numeric: tabular-nums;">{{ lbCounter }}</span>
+        <button type="button" onClick="{{ lbClose }}" style="border: 0; background: none; padding: 0; font: inherit; cursor: pointer; color: #25190E;" style-hover="color: #C4C0B8;">Close</button>
+      </div>
+      <div style="position: relative; display: flex; align-items: center; justify-content: center; padding: 0 clamp(56px, 8vw, 120px);">
+        <sc-for list="{{ lbItems }}" as="p" hint-placeholder-count="1">
+          <div ref="{{ p.lbRef }}" style="position: relative; width: 100%; height: 100%;">
+            <image-slot id="{{ p.id }}" shape="rect" fit="contain" src="{{ p.src }}" placeholder="{{ p.label }}"></image-slot>
+          </div>
+        </sc-for>
+        <button type="button" onClick="{{ lbPrev }}" aria-label="Previous" style="position: absolute; left: clamp(12px, 2vw, 40px); top: 50%; transform: translateY(-50%); border: 0; background: none; font: inherit; font-size: 22px; cursor: pointer; color: #25190E; padding: 12px;" style-hover="color: #25190E;">←</button>
+        <button type="button" onClick="{{ lbNext }}" aria-label="Next" style="position: absolute; right: clamp(12px, 2vw, 40px); top: 50%; transform: translateY(-50%); border: 0; background: none; font: inherit; font-size: 22px; cursor: pointer; color: #25190E; padding: 12px;" style-hover="color: #25190E;">→</button>
+      </div>
+      <div style="padding: 18px clamp(20px, 5vw, 80px) 24px; font-size: 13px; color: #4a4842;">{{ lbCaption }}</div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showWritingPrompts&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Drafting&quot;}}">
+const NAV = [["Projects.dc.html", "Projects"]];
+const TAGS = ["Creative Direction", "Production", "Design", "Copy"];
+const CHANNELS = [["ads", "Paid", "4 / 5"], ["social", "Social", "4 / 5"], ["email", "Email", "4 / 5"], ["graphics", "Design", "4 / 5"]];
+const ESTABLISH_GROUPS = [
+  [["photo-1", "Photography", "4 / 5", "uploads/Instagram post - 1.png"], ["photo-2", "Photography", "4 / 5", "uploads/Instagram post - 2.png"], ["photo-3", "Photography", "4 / 5", "uploads/Instagram post - 3.png"], ["ooh-billboard", "OOH, Billboard", "4 / 5", "uploads/billboard.png"]],
+  { fixed: true, items: [["social-1", "Social", "9 / 16", "", "uploads/ScreenRecording_09-27-2026 18-43-40_1.mp4", 0.07], ["social-3", "Social", "9 / 16", "", "uploads/ScreenRecording_09-27-2026 20.mp4", 0.07], ["print-magazine", "Print, Magazine", "1079 / 1457", "uploads/pasted-1790551488903-0.png"]] },
+  [["ooh-bus-side", "OOH, Hampton Jitney", "3 / 2", "uploads/Copy of 260605004-0_NYC_HJ_BelmontPark_7-26-2.jpg"], ["ooh-bus-rear", "OOH, Hampton Jitney", "3 / 2", "uploads/Copy of 260605004-0_NYC_HJ_BelmontPark_7-26-9.jpg"], ["ooh-ferry", "OOH, Fire Island ferry", "3 / 2", "uploads/Belmont Park Village_FireIsland_InstallShots21.JPEG"]]
+];
+const DENIM_GROUPS = [
+  [["video-1", "Video", "9 / 16", "", "uploads/VIDEO 6.Mp4"], ["photo-1", "Photography", "2 / 3", "uploads/000012620015 copy.jpg"], ["photo-3", "Photography", "2510 / 1484", "uploads/BPVStyleBlueprint_-011 copy.jpg"], ["social-2", "Social", "9 / 16", "uploads/YOUR_STYLE_BLUEPRINT- copy.png"], ["social-3", "Social", "9 / 16", "uploads/YOUR_STYLE_BLUEPRINT-3 copy.png"], ["video-2", "Video", "9 / 16", "", "uploads/MOE_1_V2_SUBBED.mp4"]]
+];
+const FALL_GROUPS = [
+  [["photo-1", "Photography", "2 / 3", "uploads/BPV_8697 copy.jpeg"], ["print-fall", "Print, Magazine", "1024 / 1536", "uploads/pasted-1790561915138-0.png"], ["denim-v6", "Video", "9 / 16", "", "uploads/VIDEO 6.Mp4"], ["denim-p1", "Photography", "2 / 3", "uploads/000012620015 copy.jpg"], ["photo-2", "Photography", "2 / 3", "uploads/BPV_9183 copy.jpeg"], ["photo-3", "Photography", "2 / 3", "uploads/BPV_9284 copy.jpeg"], ["photo-4", "Photography", "2 / 3", "uploads/BPV_9453 copy.jpeg"], ["photo-5", "Photography", "2 / 3", "uploads/BPV_9594 copy.jpeg"], ["still-009", "Still life", "4 / 5", "uploads/Digital_Still_Life-009 copy.jpg"], ["still-024", "Still life", "4 / 5", "uploads/Digital_Still_Life-024 copy.jpg"], ["photo-6", "Photography", "2 / 3", "uploads/BPV_9476 copy.jpeg"], ["fd-296", "Father's Day", "4 / 5", "uploads/Father_s Day 2026_296 copy.jpg"], ["fd-499", "Father's Day", "4 / 5", "uploads/Father_s Day 2026_499 copy.jpg"], ["photo-7", "Photography", "3 / 4", "uploads/IMG_0384 copy.JPG"]]
+];
+const CASE_GROUPS = { holiday: ESTABLISH_GROUPS, "denim-aug": DENIM_GROUPS, "fall-layering": FALL_GROUPS, "holiday-ny": [[["holiday-valentino", "Photography", "3 / 2", "uploads/12375A6-R01-022_Valentino.jpg"], ["h-maya", "Photography", "4 / 5", "uploads/HOLIDAY_MAYA FUHR-12.JPEG"], ["h-6346-7", "Photography", "4 / 5", "uploads/63460007.JPG"], ["h-gg-1", "Social", "4 / 5", "uploads/Holiday GG Carousel 1.PNG"]]] };
+const CAMPAIGNS = [
+  { key: "holiday", title: "Defining a New Destination", meta: "", tags: ["Producer", "Styling", "Creative Direction", "Scripting", "Design"], concept: "The goal was to position Belmont Park Village as more than a place to shop. It was a destination worth spending the day at.\n\nIn just 30 seconds, we needed to capture the full experience: the ease, energy and glamour of a day at the Village, the value of luxury outlet shopping, and the added appeal of everything happening just next door. The challenge was to turn all of that into one clear story that could build awareness, create urgency and give people a reason to make the trip.", video: "assets/establishing-hero.mp4" },
+  { key: "fall-layering", title: "Seasonal Retail Campaigns", meta: "", heroSrc: "uploads/BPV_8907.jpeg" },
+  { key: "holiday-ny", title: "Making Moments Matter", meta: "", heroSrc: "uploads/12375A6-R01-022_Valentino.jpg" }
+];
+const RATIOS = ["4 / 5", "4 / 5", "4 / 5", "4 / 5", "4 / 5", "4 / 5"];
+const PHOTO_SRC = {};
+const PHOTO_DESC = { place: ["", "", "", "", "", ""], product: ["", "", "", "", "", ""] };
+const PHOTO_TABS = [["place", "Styling & Photography"], ["product", "Product"]];
+const REELS = 5;
+const REEL_VIDEOS = ["uploads/DD_NYC_V3_2.mp4", "uploads/copy_F578D412-5E82-4A82-955E-17A55838145F.mp4", "uploads/MEMBERSHIP_V2.mp4", "uploads/copy_8AD73A90-9A18-4055-8790-075F2E7FDCB3.mp4", "uploads/copy_11419F62-D979-4B2F-9678-35A000E51237.mp4"];
+const DESIGN = [
+  ["signage", "Signage", ["Design", "Production"]],
+  ["wayfinding", "Wayfinding", ["Design"]],
+  ["wrap", "Vehicle wrap", ["Design", "Production"]],
+  ["print", "Print", ["Design", "Copy"]],
+  ["email", "Email templates", ["Design", "Copy"]],
+  ["screens", "In-centre graphics", ["Design"]]
+];
+const HERO = 5;
+
+class Component extends DCLogic {
+  state = {
+    active: null, contactOpen: false, menuOpen: false, isMobile: false,
+    frame: 0, paused: false, closedCases: {}, slides: {}, tab: "place",
+    lb: null, hoverTile: null, sound: null
+  };
+
+  componentDidMount() {
+    const SPEED = 40;
+    const tracks = [...document.querySelectorAll('[aria-label="View projects"]')].map(link => {
+      const el = link.firstElementChild;
+      el.style.animation = "none";
+      link.style.cursor = "grab";
+      link.style.touchAction = "pan-y";
+      link.draggable = false;
+      link.querySelectorAll("img").forEach(i => { i.draggable = false; });
+      const t = { link, el, x: null, drag: null, moved: false };
+      link.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        t.drag = { sx: e.clientX, x0: t.x, id: e.pointerId };
+        t.moved = false;
+        link.style.cursor = "grabbing";
+      });
+      window.addEventListener("pointermove", e => {
+        if (!t.drag || e.pointerId !== t.drag.id) return;
+        const dx = e.clientX - t.drag.sx;
+        if (Math.abs(dx) > 4) t.moved = true;
+        t.x = t.drag.x0 + dx;
+      });
+      const end = () => { if (t.drag) { t.drag = null; link.style.cursor = "grab"; } };
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
+      link.addEventListener("click", e => { if (t.moved) { e.preventDefault(); t.moved = false; } }, true);
+      return t;
+    });
+    let last = performance.now();
+    const tick = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      tracks.forEach(t => {
+        const w = t.el.scrollWidth / 2;
+        if (!w) return;
+        if (t.x === null) t.x = -w;
+        if (!t.drag) t.x += SPEED * dt;
+        while (t.x > 0) { t.x -= w; if (t.drag) t.drag.x0 -= w; }
+        while (t.x < -w) { t.x += w; if (t.drag) t.drag.x0 += w; }
+        t.el.style.transform = `translate3d(${t.x}px,0,0)`;
+      });
+      this.marqueeRaf = requestAnimationFrame(tick);
+    };
+    this.marqueeRaf = requestAnimationFrame(tick);
+    this.onResize = () => {
+      const m = window.innerWidth < 1180;
+      if (m !== this.state.isMobile) this.setState({ isMobile: m, menuOpen: false });
+    };
+    this.onResize();
+    window.addEventListener("resize", this.onResize);
+
+    this.startTimer();
+    this.caseTimer = setInterval(() => {
+      if (document.hidden) return;
+      this.setState(s => {
+        const next = { ...s.slides };
+        CAMPAIGNS.forEach(c => { if (this.hoverCase !== c.key) next[c.key] = (next[c.key] || 0) + 1; });
+        return { slides: next };
+      });
+    }, 5000);
+
+    this.onKey = (e) => {
+      if (!this.state.lb) return;
+      if (e.key === "Escape") this.setState({ lb: null });
+      if (e.key === "ArrowRight") this.stepLb(1);
+      if (e.key === "ArrowLeft") this.stepLb(-1);
+    };
+    window.addEventListener("keydown", this.onKey);
+
+    this.navObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) this.setState({ active: en.target.id }); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    NAV.forEach(([id]) => { const el = document.getElementById(id); if (el) this.navObs.observe(el); });
+
+    this.revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.style.opacity = "1";
+          en.target.style.transform = "none";
+          this.revealObs.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    this.wireReveal();
+  }
+  componentDidUpdate() { this.wireReveal(); }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.marqueeRaf);
+    clearInterval(this.timer);
+    clearInterval(this.caseTimer);
+    clearTimeout(this.closeTimer);
+    window.removeEventListener("resize", this.onResize);
+    window.removeEventListener("keydown", this.onKey);
+    this.navObs && this.navObs.disconnect();
+    this.revealObs && this.revealObs.disconnect();
+  }
+
+  wireReveal() {
+    if (!this.revealObs) return;
+    document.querySelectorAll("[data-reveal]:not([data-rv])").forEach(el => {
+      el.setAttribute("data-rv", "1");
+      el.style.opacity = "0";
+      el.style.transform = "translateY(14px)";
+      el.style.transition = "opacity 900ms ease, transform 900ms ease";
+      this.revealObs.observe(el);
+    });
+  }
+
+  startTimer() {
+    clearInterval(this.timer);
+    clearInterval(this.caseTimer);
+    const secs = Math.max(2, Number(this.props.crossfadeSeconds ?? 5));
+    this.timerSecs = secs;
+    this.timer = setInterval(() => {
+      if (!this.state.paused) this.setState(s => ({ frame: (s.frame + 1) % HERO }));
+    }, secs * 1000);
+  }
+
+  photoItems(tab) {
+    return RATIOS.map((r, i) => ({ id: "lk2-photo-" + tab + "-" + (i + 1), label: "Image " + (i + 1), r, src: (PHOTO_SRC[tab] || [])[i] || "", desc: (PHOTO_DESC[tab] || [])[i] || (this.props.showWritingPrompts ?? true ? "To write: brand, styling and shoot notes" : "") }));
+  }
+
+  stepLb(d) {
+    this.setState(s => {
+      if (!s.lb) return null;
+      const n = RATIOS.length;
+      return { lb: { ...s.lb, index: (s.lb.index + d + n) % n } };
+    });
+  }
+
+  ratio(r) { return (el) => { if (el) el.style.aspectRatio = r; }; }
+
+  renderVals() {
+    const S = this.state;
+    const prompts = this.props.showWritingPrompts !== false;
+    const secs = Math.max(2, Number(this.props.crossfadeSeconds ?? 5));
+    if (this.timer && secs !== this.timerSecs) this.startTimer();
+    const split = (this.props.heroLayout ?? "split") === "split";
+
+    const heroFrames = Array.from({ length: HERO }, (_, i) => ({
+      id: "lk2-hero-" + (i + 1),
+      num: String(i + 1).padStart(2, "0"),
+      label: "Hero frame " + (i + 1) + " of " + HERO,
+      ref: (el) => {
+        if (!el) return;
+        const on = i === S.frame;
+        el.style.opacity = on ? "1" : "0";
+        el.style.zIndex = on ? "2" : "1";
+        el.style.pointerEvents = on ? "auto" : "none";
+      },
+      dotRef: (el) => { if (el) el.style.color = i === S.frame ? "#25190E" : "#8a8780"; },
+      select: () => this.setState({ frame: i, paused: true })
+    }));
+
+    const lbItems = S.lb ? this.photoItems(S.lb.tab).map((p, i) => ({
+      ...p,
+      lbRef: (el) => { if (el) el.style.display = i === S.lb.index ? "block" : "none"; }
+    })) : [];
+    const lbTabLabel = S.lb ? (S.lb.label || "") : "";
+
+    const PH = !!this.state.portraitHover;
+    const portraitVals = {
+      portraitTransform: PH ? 'translate(-6px, -10px) rotate(-2deg)' : 'none',
+      portraitLabel: PH ? 1 : 0,
+      portraitLabelY: PH ? '0px' : '6px',
+      portraitOn: () => this.setState({ portraitHover: true }),
+      portraitOff: () => this.setState({ portraitHover: false }),
+      goWork: (e) => { e.preventDefault(); const el = document.getElementById('work'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' }); }
+    };
+    return {
+      ...portraitVals,
+      isDesktop: !S.isMobile,
+      isMobile: S.isMobile,
+      mobileMenuOpen: S.isMobile && S.menuOpen,
+      menuLabel: S.menuOpen ? "Close" : "Menu",
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      showArchive: false,
+      navItems: NAV.map(([id, label]) => ({
+        href: id.includes(".") ? id : "#" + id, label,
+        ref: (el) => { if (el && !el.dataset.fixed) { el.dataset.fixed = "1"; el.style.backgroundSize = "0% 1px"; } }
+      })),
+      contactOpen: S.contactOpen,
+      openContact: () => { clearTimeout(this.closeTimer); this.setState({ contactOpen: true }); },
+      closeContact: () => {
+        clearTimeout(this.closeTimer);
+        this.closeTimer = setTimeout(() => this.setState({ contactOpen: false }), 320);
+      },
+      burgerRef: (el) => { if (el) el.style.transform = S.contactOpen ? "rotate(90deg)" : "rotate(0deg)"; },
+
+      heroSplit: split,
+      heroFull: !split,
+      heroFrames,
+
+      introWrapRef: (el) => { if (el && !el.dataset.videoSized) el.style.aspectRatio = "16 / 9"; },
+      introSoundLabel: S.sound === "intro" ? "Sound on" : "Sound off",
+      toggleIntroSound: () => this.setState(s => ({ sound: s.sound === "intro" ? null : "intro" })),
+      introVideoRef: (el) => {
+        if (el) el.muted = S.sound !== "intro";
+        if (!el || el.dataset.src) return;
+        el.dataset.src = "1"; el.muted = true; el.defaultMuted = true; el.loop = true;
+        el.addEventListener("loadedmetadata", () => {
+          const p = el.parentElement;
+          if (p && el.videoWidth) { p.dataset.videoSized = "1"; p.style.aspectRatio = el.videoWidth + " / " + el.videoHeight; }
+        });
+        el.src = "assets/intro-hero.mp4";
+        el.play && el.play().catch(() => {});
+      },
+      campaigns: CAMPAIGNS.map((c, ci) => {
+        const open = !S.closedCases[c.key];
+        return {
+          num: String(ci + 1).padStart(2, "0"),
+          href: "Campaign.dc.html?c=" + encodeURIComponent(c.key),
+          title: c.title, meta: c.meta, open,
+          toggleLabel: open ? "Close case study" : "View case study",
+          toggle: () => this.setState(s => ({ closedCases: { ...s.closedCases, [c.key]: open } })),
+          heroId: "lk2-case-" + c.key + "-hero",
+          heroWrapRef: (el) => {
+            if (el && !el.dataset.videoSized) el.style.aspectRatio = "16 / 9";
+          },
+          hasVideo: !!c.video,
+          noVideo: !c.video,
+          video: c.video || "",
+          videoRef: (el) => {
+            if (!el) return;
+            el.muted = true;
+            el.defaultMuted = true;
+            if (c.video && el.getAttribute("src") !== c.video) el.src = c.video;
+            const fit = () => {
+              const wrap = el.parentElement && el.closest("[data-reveal]");
+              if (wrap && el.videoWidth && el.videoHeight) {
+                wrap.dataset.videoSized = "1";
+                wrap.style.aspectRatio = el.videoWidth + " / " + el.videoHeight;
+              }
+            };
+            if (el.readyState >= 1) fit();
+            else if (!el.dataset.fitWired) {
+              el.dataset.fitWired = "1";
+              el.addEventListener("loadedmetadata", fit);
+            }
+            const p = el.play && el.play();
+            if (p && p.catch) p.catch(() => {});
+          },
+          heroLabel: c.title + " hero, 21:9",
+          concept: c.concept || (prompts ? "To write: the idea behind " + c.title + " in two or three sentences." : ""),
+          tags: c.tags || TAGS,
+          results: prompts ? ["To write: headline result", "To write: reach or engagement", "To write: sales or footfall"] : [],
+          heroSrc: c.heroSrc || "",
+          ...(() => {
+            const flat = (CASE_GROUPS[c.key] || [CHANNELS]).flatMap(G => G.items || G);
+            const n = flat.length, idx = ((S.slides[c.key] || 0) % n + n) % n;
+            const go = (d) => this.setState(s => ({ slides: { ...s.slides, [c.key]: (s.slides[c.key] || 0) + d } }));
+            return {
+              slideLabel: flat[idx][1],
+              slideCounter: String(idx + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0"),
+              prev: () => go(-1), next: () => go(1),
+              hoverOn: () => { this.hoverCase = c.key; }, hoverOff: () => { this.hoverCase = null; },
+              slides: flat.map(([k, label, r, src, video, cropTop], i) => ({
+                id: "lk2-case-" + c.key + "-" + k, label, src: src || "",
+                isImage: !video, isVideo: !!video,
+                ref: (el) => { if (!el) return; el.style.display = i === idx ? "block" : "none"; },
+                cropRef: (el) => { if (!el || !cropTop) return; el.style.height = "100%"; el.style.maxWidth = "100%"; el.style.aspectRatio = el.dataset.ar || "9 / 16"; },
+                videoRef: video ? (el) => {
+                  if (!el) return;
+                  el.loop = true; el.muted = true; el.defaultMuted = true;
+                  if (cropTop) {
+                    el.style.objectFit = "cover"; el.style.top = (-cropTop / (1 - cropTop) * 100) + "%"; el.style.height = (100 / (1 - cropTop)) + "%";
+                    if (!el.dataset.cropWired) { el.dataset.cropWired = "1"; el.addEventListener("loadedmetadata", () => { const w = el.parentElement; if (w && el.videoWidth) { w.dataset.ar = el.videoWidth + " / " + (el.videoHeight * (1 - cropTop)); w.style.aspectRatio = w.dataset.ar; } }); }
+                  }
+                  if (el.dataset.src !== video) { el.dataset.src = video; el.src = video; }
+                  if (i === idx) { const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } else el.pause && el.pause();
+                } : null
+              }))
+            };
+          })()
+        };
+      }),
+
+      photoTabs: PHOTO_TABS.map(([key, label]) => ({
+        label,
+        select: () => this.setState({ tab: key }),
+        ref: (el) => {
+          if (!el) return;
+          const on = S.tab === key;
+          el.style.color = on ? "#25190E" : "#4a4842";
+          el.style.backgroundSize = on ? "100% 1px" : "0% 1px";
+        },
+        panelRef: (el) => { if (el) el.style.display = S.tab === key ? "flex" : "none"; },
+        rows: [key, key + "-2"].map((rk, ri) => ({
+          title: "Campaign " + (ri + 1),
+          text: (this.props.showWritingPrompts ?? true) ? "To write: the campaign, the brief, and your role in styling and art direction." : "",
+          items: this.photoItems(rk).map((p, i) => ({
+            ...p, ref: this.ratio(p.r),
+            open: () => this.setState({ lb: { tab: rk, label, index: i } })
+          }))
+        }))
+      })),
+
+      lbOpen: !!S.lb,
+      lbItems,
+      lbCounter: S.lb ? String(S.lb.index + 1).padStart(2, "0") + " / " + String(RATIOS.length).padStart(2, "0") : "",
+      lbCaption: S.lb ? lbTabLabel + ", image " + (S.lb.index + 1) : "",
+      lbClose: () => this.setState({ lb: null }),
+      lbPrev: () => this.stepLb(-1),
+      lbNext: () => this.stepLb(1),
+
+      reels: Array.from({ length: REELS }, (_, i) => ({
+        id: "lk2-reel-" + (i + 1),
+        isImage: !REEL_VIDEOS[i], isVideo: !!REEL_VIDEOS[i],
+        videoRef: REEL_VIDEOS[i] ? (el) => {
+          if (!el) return;
+          el.loop = true; el.muted = S.sound !== i; el.defaultMuted = true;
+          if (el.dataset.src !== REEL_VIDEOS[i]) { el.dataset.src = REEL_VIDEOS[i]; el.src = REEL_VIDEOS[i]; }
+          const p = el.play && el.play(); if (p && p.catch) p.catch(() => {});
+        } : null,
+        title: "Reel " + String(i + 1).padStart(2, "0"),
+        placeholder: "Reel " + (i + 1) + ", 9:16",
+        soundLabel: S.sound === i ? "Sound on" : "Sound off",
+        toggleSound: () => this.setState(s => ({ sound: s.sound === i ? null : i }))
+      })),
+
+      designTiles: DESIGN.map(([k, name, tags, src], i) => ({
+        id: "lk2-design-" + k, name, tags, src: src || "",
+        enter: () => this.setState({ hoverTile: i }),
+        leave: () => this.setState(s => (s.hoverTile === i ? { hoverTile: null } : null)),
+        overlayRef: (el) => {
+          if (!el) return;
+          const on = S.hoverTile === i;
+          el.style.opacity = on ? "1" : "0";
+          el.style.transform = on ? "none" : "translateY(6px)";
+        }
+      })),
+
+      experiences: [
+        { id: "lk2-exp-culture", title: "The Culture Edit", line: prompts ? "To write: one-line description." : "" },
+        { id: "lk2-exp-stakes", title: "Belmont Stakes", line: prompts ? "To write: one-line description." : "" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
